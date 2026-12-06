@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>人类文明的下一步</title>
-    <meta name="description" content="马后炮 AI、AI 味精、套娃词典、FileArt。Retrocast, AI Flavoring, Unabridged and FileArt." />
+    <meta name="description" content="马后炮 AI、AI 味精、套娃词典、FileArt，还有游戏 WebOsu 3 和 Pad2Tab。Retrocast, AI Flavoring, Unabridged, FileArt, and for games WebOsu 3 and Pad2Tab." />
     <link rel="canonical" href="https://autumnsonsweet.github.io/" />
     <link rel="icon" href="data:," />
     <meta name="color-scheme" content="light dark" />
@@ -78,7 +78,7 @@
         padding: 22px 0;
         border-bottom: 1px solid var(--line);
       }
-      h2 {
+      h3 {
         display: flex;
         flex-wrap: wrap;
         gap: 0 16px;
@@ -87,9 +87,22 @@
         font-size: 19px;
         line-height: 1.4;
       }
-      h2 a + a {
+      h3 a + a {
         font-size: 16px;
         font-weight: 600;
+      }
+      h2 {
+        margin: 56px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      h2 span {
+        margin-left: 10px;
+      }
+      h2 + ul {
+        margin-top: 12px;
       }
       a {
         color: var(--link);
@@ -125,35 +138,52 @@
       <p class="title-en" lang="en">Humanity's Next Step</p>
       <ul>
         <li>
-          <h2>
+          <h3>
             <a href="/Retrocast/">马后炮 AI</a>
             <a href="/Retrocast/en/" lang="en">Retrocast</a>
-          </h2>
+          </h3>
           <p>预测准确率 100%，预测时效 −24 小时。</p>
           <p lang="en">Accuracy: 100%. Lead time: minus 24 hours.</p>
         </li>
         <li>
-          <h2>
+          <h3>
             <a href="/AIFlavor/">AI 味精</a>
             <a href="/AIFlavor/en/" lang="en">AI Flavoring</a>
-          </h2>
+          </h3>
           <p>本品含人工智能香精，不含人工智能。</p>
           <p lang="en">Contains AI flavoring. Contains no AI.</p>
         </li>
         <li>
-          <h2>
+          <h3>
             <a href="/Unabridged/">套娃词典</a>
             <a href="/Unabridged/en/" lang="en">Unabridged</a>
-          </h2>
+          </h3>
           <p>一本越查越厚的词典。</p>
           <p lang="en">A dictionary that gets thicker the more you look up.</p>
         </li>
         <li>
-          <h2>
+          <h3>
             <a href="/FileArt/">FileArt</a>
-          </h2>
+          </h3>
           <p>一种以音乐、绘画和文章为载体的无损文件编码。</p>
           <p lang="en">A lossless file encoding carried by music, pictures and articles.</p>
+        </li>
+      </ul>
+      <h2>游戏<span lang="en">Games</span></h2>
+      <ul>
+        <li>
+          <h3>
+            <a href="/webosu-3/">WebOsu 3</a>
+          </h3>
+          <p>在浏览器里玩 osu!，不用安装，触屏也能玩。</p>
+          <p lang="en">osu! in the browser. Nothing to install, and touch screens work too.</p>
+        </li>
+        <li>
+          <h3>
+            <a href="https://github.com/AutumnSonsweet/Pad2Tab">Pad2Tab</a>
+          </h3>
+          <p>Windows 触控板当数位板玩 osu!lazer，手指落在哪，光标就到哪。</p>
+          <p lang="en">A Windows touchpad as a tablet for osu!lazer: the cursor goes where you touch.</p>
         </li>
       </ul>
       <footer><a href="https://github.com/AutumnSonsweet">GitHub</a></footer>
