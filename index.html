@@ -6,8 +6,9 @@
     <title>人类文明的下一步</title>
     <meta name="description" content="马后炮 AI、AI 味精、套娃词典、FileArt，以及 WebOsu 3 和 Pad2Tab。Retrocast, AI Flavoring, Unabridged, FileArt, WebOsu 3 and Pad2Tab." />
     <link rel="canonical" href="https://autumnsonsweet.github.io/" />
-    <link rel="icon" href="data:," />
-    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b1f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AutumnSonsweet" />
     <meta property="og:title" content="人类文明的下一步" />
@@ -20,181 +21,510 @@
         "url": "https://autumnsonsweet.github.io/"
       }
     </script>
+    <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/zcool-qingke-huangyou.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      :root {
-        --paper: #faf8f4;
-        --ink: #1d1c1a;
-        --muted: #6d6a64;
-        --line: #e4e0d8;
-        --link: #a3302a;
-        color-scheme: light dark;
+      @font-face {
+        font-family: "Silkscreen";
+        src: url("fonts/silkscreen-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #171614;
-          --ink: #ece9e3;
-          --muted: #a09c94;
-          --line: #2f2d29;
-          --link: #f08a7e;
-        }
+      @font-face {
+        font-family: "Silkscreen";
+        src: url("fonts/silkscreen-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "ZCOOL QingKe HuangYou";
+        src: url("fonts/zcool-qingke-huangyou.woff2") format("woff2");
+        font-display: swap;
+      }
+      :root {
+        --bg: #0b0b1f;
+        --panel: #13133a;
+        --card: #16163f;
+        --card-hover: #1d1d4a;
+        --ink: #e8e8ff;
+        --muted: #a9a9d8;
+        --line: #2b2b66;
+        --cyan: #4ff0ff;
+        --yellow: #ffe14d;
+        --orange: #ff9b3d;
+        --lime: #a6ff4d;
+        --pixel: "Silkscreen", ui-monospace, "Cascadia Mono", Consolas, monospace;
+        --zh-pixel: "ZCOOL QingKe HuangYou", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color-scheme: dark;
       }
       * {
         box-sizing: border-box;
       }
       html {
         -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
       }
       body {
         margin: 0;
-        background: var(--paper);
+        background: var(--bg) radial-gradient(#1c1c44 1px, transparent 1px) 0 0 / 16px 16px;
         color: var(--ink);
-        font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
           "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       }
-      main {
-        max-width: 600px;
-        margin: 0 auto;
-        padding: clamp(48px, 12vh, 120px) 24px 64px;
-      }
-      h1 {
-        margin: 0;
-        font-size: 28px;
-        line-height: 1.3;
-        letter-spacing: -0.01em;
-      }
-      .title-en {
-        margin: 4px 0 0;
-        font-size: 17px;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      ul {
-        margin: 40px 0 0;
-        padding: 0;
-        list-style: none;
-        border-top: 1px solid var(--line);
-      }
-      li {
-        padding: 22px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      h3 {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 16px;
-        align-items: baseline;
-        margin: 0;
-        font-size: 19px;
-        line-height: 1.4;
-      }
-      h3 a + a {
-        font-size: 16px;
-        font-weight: 600;
-      }
-      h2 {
-        margin: 56px 0 0;
-        font-size: 15px;
-        font-weight: 600;
-        line-height: 1.4;
-        color: var(--muted);
-      }
-      h2 span {
-        margin-left: 10px;
-      }
-      h2 + ul {
-        margin-top: 12px;
-      }
       a {
-        color: var(--link);
+        color: var(--yellow);
         text-decoration: none;
-        text-underline-offset: 3px;
       }
       a:hover {
-        text-decoration: underline;
+        color: #fff;
       }
       a:focus-visible {
-        outline: 2px solid var(--link);
+        outline: 3px solid var(--yellow);
         outline-offset: 3px;
-        border-radius: 2px;
       }
-      li p {
-        margin: 6px 0 0;
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
       }
-      li p + p {
-        margin-top: 0;
-        color: var(--muted);
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      /* stepped corners, like a sprite */
+      .px {
+        clip-path: polygon(
+          8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+          100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
+          calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px),
+          4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
+        );
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 0;
+        border-bottom: 4px solid var(--line);
+        font-family: var(--pixel);
         font-size: 15px;
       }
+      .bar .up {
+        color: var(--orange);
+        margin-right: 10px;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+        padding-bottom: 56px;
+      }
+      .title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        padding-top: 56px;
+        text-align: center;
+      }
+      .title h1 {
+        font-family: var(--zh-pixel);
+        font-weight: 400;
+        font-size: clamp(48px, 9vw, 120px);
+        line-height: 1.05;
+        color: var(--cyan);
+        text-shadow: 0.05em 0.05em 0 var(--orange), 0.1em 0.1em 0 var(--line);
+      }
+      .title p {
+        margin-top: 8px;
+        font-family: var(--pixel);
+        font-size: clamp(16px, 2.4vw, 28px);
+        letter-spacing: 0.08em;
+      }
+      .start {
+        margin-top: 14px;
+        padding: 10px 16px;
+        font-family: var(--pixel);
+        font-size: 20px;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .blink {
+        animation: blink 1s steps(1) infinite;
+      }
+      h2 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 14px;
+        margin-bottom: 18px;
+        font-family: var(--pixel);
+        font-weight: 400;
+        font-size: 22px;
+        color: var(--lime);
+      }
+      h2 .zh {
+        font-family: var(--zh-pixel);
+        font-size: 24px;
+        color: var(--ink);
+      }
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 22px;
+        border-top: 6px solid var(--c);
+        background: var(--card);
+        transition: transform 0.15s, background 0.15s;
+      }
+      .stage:hover,
+      .stage:focus-within {
+        background: var(--card-hover);
+        transform: translateY(-4px);
+      }
+      .stage-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .ico {
+        display: grid;
+        place-items: center;
+        width: 80px;
+        height: 80px;
+        background: var(--bg);
+      }
+      .ico svg {
+        display: block;
+        width: 64px;
+        height: 64px;
+      }
+      @keyframes hop {
+        50% {
+          transform: translateY(-4px);
+        }
+      }
+      .stage:hover .ico svg {
+        animation: hop 0.5s steps(2) infinite;
+      }
+      .num {
+        font-family: var(--pixel);
+        font-size: 14px;
+        color: var(--c2);
+      }
+      .stage h3 {
+        font-family: var(--zh-pixel);
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.1;
+      }
+      .stage h3 a {
+        color: #fff;
+      }
+      .stage h3 a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      .stage h3.latin {
+        font-family: var(--pixel);
+        font-size: 30px;
+        text-transform: uppercase;
+      }
+      .en-link {
+        position: relative;
+        align-self: flex-start;
+        margin-top: -6px;
+        font-family: var(--pixel);
+        font-size: 14px;
+        color: var(--c2);
+      }
+      .stage p {
+        font-size: 15px;
+      }
+      .stage p[lang="en"] {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .frame {
+        padding: 4px;
+        background: var(--c);
+      }
+      .panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 28px;
+        padding: 24px;
+        background: var(--panel);
+      }
+      .game {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+      }
+      .shot {
+        display: block;
+        border: 4px solid var(--bg);
+        background: #000;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .game-text {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px 32px;
+      }
+      .game-copy {
+        flex: 1 1 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .game-text .btn {
+        align-self: center;
+        margin-top: 0;
+      }
+      .game-text h3 {
+        font-family: var(--pixel);
+        font-weight: 400;
+        font-size: 44px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .game-text p {
+        font-size: 17px;
+        line-height: 1.7;
+      }
+      .game-text p[lang="en"],
+      .tool-text p[lang="en"] {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .btn {
+        align-self: flex-start;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 52px;
+        margin-top: 10px;
+        padding: 0 26px;
+        background: var(--yellow);
+        color: var(--bg);
+        font-family: var(--pixel);
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .btn:hover {
+        background: #fff;
+        color: var(--bg);
+      }
+      .tool {
+        padding: 20px 24px;
+        gap: 16px 24px;
+      }
+      .tool .ico {
+        flex: 0 0 80px;
+      }
+      .tool-text {
+        flex: 1 1 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .tool-text h3 {
+        font-family: var(--pixel);
+        font-weight: 400;
+        font-size: 28px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .tool .btn {
+        align-self: center;
+        margin-top: 0;
+        min-height: 48px;
+        padding: 0 20px;
+        background: var(--orange);
+        font-size: 17px;
+      }
+      .tool .btn:hover {
+        background: #fff;
+      }
       footer {
-        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 4px solid var(--line);
+        font-family: var(--pixel);
         font-size: 14px;
         color: var(--muted);
       }
+      .scan {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.16) 2px 3px);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .blink,
+        .stage:hover .ico svg {
+          animation: none;
+        }
+        .stage {
+          transition: none;
+        }
+        .stage:hover,
+        .stage:focus-within {
+          transform: none;
+        }
+      }
     </style>
   </head>
-  <body>
-    <main>
-      <h1>人类文明的下一步</h1>
-      <p class="title-en" lang="en">Humanity's Next Step</p>
-      <ul>
-        <li>
-          <h3>
-            <a href="/Retrocast/">马后炮 AI</a>
-            <a href="/Retrocast/en/" lang="en">Retrocast</a>
-          </h3>
-          <p>预测准确率 100%，预测时效 −24 小时。</p>
-          <p lang="en">Accuracy: 100%. Lead time: minus 24 hours.</p>
-        </li>
-        <li>
-          <h3>
-            <a href="/AIFlavor/">AI 味精</a>
-            <a href="/AIFlavor/en/" lang="en">AI Flavoring</a>
-          </h3>
-          <p>本品含人工智能香精，不含人工智能。</p>
-          <p lang="en">Contains AI flavoring. Contains no AI.</p>
-        </li>
-        <li>
-          <h3>
-            <a href="/Unabridged/">套娃词典</a>
-            <a href="/Unabridged/en/" lang="en">Unabridged</a>
-          </h3>
-          <p>一本越查越厚的词典。</p>
-          <p lang="en">A dictionary that gets thicker the more you look up.</p>
-        </li>
-        <li>
-          <h3>
-            <a href="/FileArt/">FileArt</a>
-          </h3>
-          <p>一种以音乐、绘画和文章为载体的无损文件编码。</p>
-          <p lang="en">A lossless file encoding carried by music, pictures and articles.</p>
-        </li>
-      </ul>
-      <h2>游戏<span lang="en">Games</span></h2>
-      <ul>
-        <li>
-          <h3>
-            <a href="/webosu-3/">WebOsu&nbsp;3</a>
-          </h3>
-          <p>非官方的网页版 osu!，在 WebOsu-2 的基础上继续开发，支持触屏。</p>
-          <p lang="en">An unofficial osu! in the browser, based on WebOsu-2, with touch support.</p>
-        </li>
-      </ul>
-      <h2>工具<span lang="en">Tools</span></h2>
-      <ul>
-        <li>
-          <h3>
-            <a href="https://github.com/AutumnSonsweet/Pad2Tab">Pad2Tab</a>
-          </h3>
-          <p>
-            Windows 触控板映射工具，把触控板上选定的区域对应到屏幕上，配合
-            <a href="/webosu-3/">WebOsu&nbsp;3</a> 食用更佳。
-          </p>
-          <p lang="en">
-            Maps an area of a Windows touchpad to the screen. Best enjoyed with <a href="/webosu-3/">WebOsu&nbsp;3</a>.
-          </p>
-        </li>
-      </ul>
-      <footer><a href="https://github.com/AutumnSonsweet">GitHub</a></footer>
-    </main>
+  <body id="top">
+    <div class="wrap">
+      <header class="bar">
+        <span lang="en"><span class="up">1UP</span>AUTUMNSONSWEET</span>
+        <nav aria-label="链接"><a href="https://github.com/AutumnSonsweet" lang="en">GITHUB</a></nav>
+      </header>
+
+      <main>
+        <section class="title">
+          <h1>人类文明的下一步</h1>
+          <p lang="en">HUMANITY’S NEXT STEP</p>
+          <a class="start blink" href="#stages" lang="en">PRESS START</a>
+        </section>
+
+        <section id="stages" aria-labelledby="stages-h">
+          <h2 id="stages-h"><span lang="en">STAGE SELECT</span><span class="zh">无用良品</span></h2>
+          <ul class="stages">
+            <li class="stage px" style="--c: #ff6b6b; --c2: #ff9b9b">
+              <div class="stage-top">
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="1" width="6" height="1" fill="#ff6b6b"></rect><rect x="3" y="2" width="10" height="1" fill="#ff6b6b"></rect><rect x="2" y="3" width="2" height="1" fill="#ff6b6b"></rect><rect x="4" y="3" width="2" height="1" fill="#ffffff"></rect><rect x="6" y="3" width="8" height="1" fill="#ff6b6b"></rect><rect x="2" y="4" width="1" height="1" fill="#ff6b6b"></rect><rect x="3" y="4" width="2" height="1" fill="#ffffff"></rect><rect x="5" y="4" width="9" height="1" fill="#ff6b6b"></rect><rect x="1" y="5" width="2" height="1" fill="#ff6b6b"></rect><rect x="3" y="5" width="1" height="1" fill="#ffffff"></rect><rect x="4" y="5" width="7" height="1" fill="#ff6b6b"></rect><rect x="11" y="5" width="2" height="1" fill="#0b0b1f"></rect><rect x="13" y="5" width="2" height="1" fill="#ff6b6b"></rect><rect x="1" y="6" width="9" height="1" fill="#ff6b6b"></rect><rect x="10" y="6" width="2" height="1" fill="#0b0b1f"></rect><rect x="12" y="6" width="3" height="1" fill="#ff6b6b"></rect><rect x="1" y="7" width="8" height="1" fill="#ff6b6b"></rect><rect x="9" y="7" width="2" height="1" fill="#0b0b1f"></rect><rect x="11" y="7" width="4" height="1" fill="#ff6b6b"></rect><rect x="1" y="8" width="2" height="1" fill="#ff6b6b"></rect><rect x="3" y="8" width="2" height="1" fill="#0b0b1f"></rect><rect x="5" y="8" width="3" height="1" fill="#ff6b6b"></rect><rect x="8" y="8" width="2" height="1" fill="#0b0b1f"></rect><rect x="10" y="8" width="5" height="1" fill="#ff6b6b"></rect><rect x="2" y="9" width="2" height="1" fill="#ff6b6b"></rect><rect x="4" y="9" width="2" height="1" fill="#0b0b1f"></rect><rect x="6" y="9" width="1" height="1" fill="#ff6b6b"></rect><rect x="7" y="9" width="2" height="1" fill="#0b0b1f"></rect><rect x="9" y="9" width="5" height="1" fill="#ff6b6b"></rect><rect x="2" y="10" width="1" height="1" fill="#c2413f"></rect><rect x="3" y="10" width="3" height="1" fill="#ff6b6b"></rect><rect x="6" y="10" width="2" height="1" fill="#0b0b1f"></rect><rect x="8" y="10" width="5" height="1" fill="#ff6b6b"></rect><rect x="13" y="10" width="1" height="1" fill="#c2413f"></rect><rect x="3" y="11" width="2" height="1" fill="#c2413f"></rect><rect x="5" y="11" width="6" height="1" fill="#ff6b6b"></rect><rect x="11" y="11" width="2" height="1" fill="#c2413f"></rect><rect x="5" y="12" width="6" height="1" fill="#c2413f"></rect><rect x="4" y="13" width="8" height="1" fill="#ff9b3d"></rect><rect x="3" y="14" width="10" height="1" fill="#b8621c"></rect></svg></span>
+                <span class="num" lang="en">STAGE 1</span>
+              </div>
+              <h3><a href="/Retrocast/">马后炮 AI</a></h3>
+              <a class="en-link" href="/Retrocast/en/" lang="en">RETROCAST</a>
+              <p>预测准确率 100%，预测时效 −24 小时。</p>
+              <p lang="en">Accuracy: 100%. Lead time: minus 24 hours.</p>
+            </li>
+            <li class="stage px" style="--c: #ffe14d; --c2: #ffe98a">
+              <div class="stage-top">
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="1" fill="#ffffff"></rect><rect x="7" y="0" width="1" height="1" fill="#ffffff"></rect><rect x="12" y="0" width="1" height="1" fill="#ffffff"></rect><rect x="1" y="1" width="1" height="1" fill="#ffffff"></rect><rect x="5" y="1" width="1" height="1" fill="#ffffff"></rect><rect x="10" y="1" width="1" height="1" fill="#ffffff"></rect><rect x="14" y="1" width="1" height="1" fill="#ffffff"></rect><rect x="4" y="2" width="8" height="1" fill="#e8e8ff"></rect><rect x="4" y="3" width="1" height="1" fill="#e8e8ff"></rect><rect x="5" y="3" width="1" height="1" fill="#0b0b1f"></rect><rect x="6" y="3" width="2" height="1" fill="#e8e8ff"></rect><rect x="8" y="3" width="1" height="1" fill="#0b0b1f"></rect><rect x="9" y="3" width="1" height="1" fill="#e8e8ff"></rect><rect x="10" y="3" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="3" width="1" height="1" fill="#e8e8ff"></rect><rect x="4" y="4" width="8" height="1" fill="#9a9ac8"></rect><rect x="5" y="5" width="6" height="1" fill="#ffe14d"></rect><rect x="4" y="6" width="8" height="1" fill="#ffe14d"></rect><rect x="3" y="7" width="10" height="1" fill="#ffe14d"></rect><rect x="3" y="8" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="8" width="8" height="1" fill="#ffffff"></rect><rect x="12" y="8" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="9" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="9" width="2" height="1" fill="#ffffff"></rect><rect x="6" y="9" width="1" height="1" fill="#0b0b1f"></rect><rect x="7" y="9" width="2" height="1" fill="#ffffff"></rect><rect x="9" y="9" width="3" height="1" fill="#0b0b1f"></rect><rect x="12" y="9" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="10" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="10" width="1" height="1" fill="#ffffff"></rect><rect x="5" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="6" y="10" width="1" height="1" fill="#ffffff"></rect><rect x="7" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="8" y="10" width="2" height="1" fill="#ffffff"></rect><rect x="10" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="10" width="1" height="1" fill="#ffffff"></rect><rect x="12" y="10" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="11" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="11" width="1" height="1" fill="#ffffff"></rect><rect x="5" y="11" width="3" height="1" fill="#0b0b1f"></rect><rect x="8" y="11" width="2" height="1" fill="#ffffff"></rect><rect x="10" y="11" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="11" width="1" height="1" fill="#ffffff"></rect><rect x="12" y="11" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="12" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="12" width="1" height="1" fill="#ffffff"></rect><rect x="5" y="12" width="1" height="1" fill="#0b0b1f"></rect><rect x="6" y="12" width="1" height="1" fill="#ffffff"></rect><rect x="7" y="12" width="1" height="1" fill="#0b0b1f"></rect><rect x="8" y="12" width="1" height="1" fill="#ffffff"></rect><rect x="9" y="12" width="3" height="1" fill="#0b0b1f"></rect><rect x="12" y="12" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="13" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="13" width="8" height="1" fill="#ffffff"></rect><rect x="12" y="13" width="1" height="1" fill="#ffe14d"></rect><rect x="3" y="14" width="1" height="1" fill="#c9a82a"></rect><rect x="4" y="14" width="8" height="1" fill="#ffe14d"></rect><rect x="12" y="14" width="1" height="1" fill="#c9a82a"></rect><rect x="4" y="15" width="8" height="1" fill="#c9a82a"></rect></svg></span>
+                <span class="num" lang="en">STAGE 2</span>
+              </div>
+              <h3><a href="/AIFlavor/">AI 味精</a></h3>
+              <a class="en-link" href="/AIFlavor/en/" lang="en">AI FLAVORING</a>
+              <p>本品含人工智能香精，不含人工智能。</p>
+              <p lang="en">Contains AI flavoring. Contains no AI.</p>
+            </li>
+            <li class="stage px" style="--c: #4ff0ff; --c2: #8ff6ff">
+              <div class="stage-top">
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="0" width="4" height="1" fill="#4ff0ff"></rect><rect x="5" y="1" width="6" height="1" fill="#4ff0ff"></rect><rect x="4" y="2" width="2" height="1" fill="#4ff0ff"></rect><rect x="6" y="2" width="4" height="1" fill="#ffe0c2"></rect><rect x="10" y="2" width="2" height="1" fill="#4ff0ff"></rect><rect x="4" y="3" width="1" height="1" fill="#4ff0ff"></rect><rect x="5" y="3" width="1" height="1" fill="#ffe0c2"></rect><rect x="6" y="3" width="1" height="1" fill="#0b0b1f"></rect><rect x="7" y="3" width="2" height="1" fill="#ffe0c2"></rect><rect x="9" y="3" width="1" height="1" fill="#0b0b1f"></rect><rect x="10" y="3" width="1" height="1" fill="#ffe0c2"></rect><rect x="11" y="3" width="1" height="1" fill="#4ff0ff"></rect><rect x="4" y="4" width="1" height="1" fill="#4ff0ff"></rect><rect x="5" y="4" width="6" height="1" fill="#ffe0c2"></rect><rect x="11" y="4" width="1" height="1" fill="#4ff0ff"></rect><rect x="5" y="5" width="1" height="1" fill="#4ff0ff"></rect><rect x="6" y="5" width="1" height="1" fill="#ffe0c2"></rect><rect x="7" y="5" width="2" height="1" fill="#ff6b6b"></rect><rect x="9" y="5" width="1" height="1" fill="#ffe0c2"></rect><rect x="10" y="5" width="1" height="1" fill="#4ff0ff"></rect><rect x="4" y="6" width="8" height="1" fill="#4ff0ff"></rect><rect x="3" y="7" width="10" height="1" fill="#4ff0ff"></rect><rect x="2" y="8" width="3" height="1" fill="#4ff0ff"></rect><rect x="5" y="8" width="6" height="1" fill="#ffffff"></rect><rect x="11" y="8" width="3" height="1" fill="#4ff0ff"></rect><rect x="2" y="9" width="2" height="1" fill="#4ff0ff"></rect><rect x="4" y="9" width="3" height="1" fill="#ffffff"></rect><rect x="7" y="9" width="2" height="1" fill="#ff6b6b"></rect><rect x="9" y="9" width="3" height="1" fill="#ffffff"></rect><rect x="12" y="9" width="2" height="1" fill="#4ff0ff"></rect><rect x="2" y="10" width="2" height="1" fill="#4ff0ff"></rect><rect x="4" y="10" width="2" height="1" fill="#ffffff"></rect><rect x="6" y="10" width="1" height="1" fill="#ff6b6b"></rect><rect x="7" y="10" width="2" height="1" fill="#ffe14d"></rect><rect x="9" y="10" width="1" height="1" fill="#ff6b6b"></rect><rect x="10" y="10" width="2" height="1" fill="#ffffff"></rect><rect x="12" y="10" width="2" height="1" fill="#4ff0ff"></rect><rect x="2" y="11" width="2" height="1" fill="#4ff0ff"></rect><rect x="4" y="11" width="3" height="1" fill="#ffffff"></rect><rect x="7" y="11" width="2" height="1" fill="#ff6b6b"></rect><rect x="9" y="11" width="3" height="1" fill="#ffffff"></rect><rect x="12" y="11" width="2" height="1" fill="#4ff0ff"></rect><rect x="2" y="12" width="3" height="1" fill="#4ff0ff"></rect><rect x="5" y="12" width="6" height="1" fill="#ffffff"></rect><rect x="11" y="12" width="3" height="1" fill="#4ff0ff"></rect><rect x="3" y="13" width="1" height="1" fill="#1fa6b8"></rect><rect x="4" y="13" width="8" height="1" fill="#4ff0ff"></rect><rect x="12" y="13" width="1" height="1" fill="#1fa6b8"></rect><rect x="4" y="14" width="8" height="1" fill="#1fa6b8"></rect></svg></span>
+                <span class="num" lang="en">STAGE 3</span>
+              </div>
+              <h3><a href="/Unabridged/">套娃词典</a></h3>
+              <a class="en-link" href="/Unabridged/en/" lang="en">UNABRIDGED</a>
+              <p>一本越查越厚的词典。</p>
+              <p lang="en">A dictionary that gets thicker the more you look up.</p>
+            </li>
+            <li class="stage px" style="--c: #a6ff4d; --c2: #c6ff8f">
+              <div class="stage-top">
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="7" height="1" fill="#a6ff4d"></rect><rect x="3" y="2" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="2" width="1" height="1" fill="#5fae1f"></rect><rect x="3" y="3" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="3" width="2" height="1" fill="#5fae1f"></rect><rect x="3" y="4" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="4" width="3" height="1" fill="#5fae1f"></rect><rect x="3" y="5" width="11" height="1" fill="#a6ff4d"></rect><rect x="3" y="6" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="6" width="2" height="1" fill="#0b0b1f"></rect><rect x="12" y="6" width="2" height="1" fill="#a6ff4d"></rect><rect x="3" y="7" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="12" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="13" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="3" y="8" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="8" width="2" height="1" fill="#a6ff4d"></rect><rect x="13" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="3" y="9" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="9" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="9" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="10" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="10" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="11" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="11" width="4" height="1" fill="#0b0b1f"></rect><rect x="11" y="11" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="6" y="12" width="5" height="1" fill="#0b0b1f"></rect><rect x="11" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="13" width="3" height="1" fill="#0b0b1f"></rect><rect x="10" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="3" y="14" width="12" height="1" fill="#5fae1f"></rect></svg></span>
+                <span class="num" lang="en">STAGE 4</span>
+              </div>
+              <h3 class="latin" lang="en"><a href="/FileArt/">FileArt</a></h3>
+              <p>一种以音乐、绘画和文章为载体的无损文件编码。</p>
+              <p lang="en">A lossless file encoding carried by music, pictures and articles.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="game-h">
+          <h2 id="game-h"><span lang="en">MAIN GAME</span><span class="zh">游戏</span></h2>
+          <div class="frame px" style="--c: var(--cyan)">
+            <div class="panel game px">
+              <a class="shot" href="/webosu-3/" tabindex="-1" aria-hidden="true">
+                <img
+                  src="images/webosu-3.webp"
+                  srcset="images/webosu-3-1100.webp 1100w, images/webosu-3.webp 2200w"
+                  sizes="(max-width: 1160px) calc(100vw - 112px), 1048px"
+                  width="2200"
+                  height="1066"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="game-text">
+                <div class="game-copy">
+                  <h3 lang="en"><a href="/webosu-3/">WebOsu 3</a></h3>
+                  <p>非官方的网页版 osu!，在 WebOsu-2 的基础上继续开发，支持触屏。</p>
+                  <p lang="en">An unofficial osu! in the browser, based on WebOsu-2, with touch support.</p>
+                </div>
+                <a class="btn px" href="/webosu-3/" lang="en"
+                  ><svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges">
+                    <path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg
+                  >PLAY</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="tool-h">
+          <h2 id="tool-h"><span lang="en">CONTROLLER</span><span class="zh">工具</span></h2>
+          <div class="frame px" style="--c: var(--orange)">
+            <div class="panel tool px">
+              <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="1" fill="#ff9b3d"></rect><rect x="1" y="3" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="3" width="12" height="1" fill="#2b2b66"></rect><rect x="14" y="3" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="4" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="4" width="12" height="1" fill="#2b2b66"></rect><rect x="14" y="4" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="5" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="5" width="7" height="1" fill="#2b2b66"></rect><rect x="9" y="5" width="2" height="1" fill="#ffffff"></rect><rect x="11" y="5" width="3" height="1" fill="#2b2b66"></rect><rect x="14" y="5" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="6" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="6" width="6" height="1" fill="#2b2b66"></rect><rect x="8" y="6" width="4" height="1" fill="#ffffff"></rect><rect x="12" y="6" width="2" height="1" fill="#2b2b66"></rect><rect x="14" y="6" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="7" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="7" width="6" height="1" fill="#2b2b66"></rect><rect x="8" y="7" width="4" height="1" fill="#ffffff"></rect><rect x="12" y="7" width="2" height="1" fill="#2b2b66"></rect><rect x="14" y="7" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="8" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="8" width="7" height="1" fill="#2b2b66"></rect><rect x="9" y="8" width="2" height="1" fill="#ffffff"></rect><rect x="11" y="8" width="3" height="1" fill="#2b2b66"></rect><rect x="14" y="8" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="9" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="9" width="12" height="1" fill="#2b2b66"></rect><rect x="14" y="9" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="10" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="10" width="12" height="1" fill="#2b2b66"></rect><rect x="14" y="10" width="1" height="1" fill="#ff9b3d"></rect><rect x="1" y="11" width="14" height="1" fill="#ff9b3d"></rect><rect x="1" y="12" width="1" height="1" fill="#ff9b3d"></rect><rect x="2" y="12" width="6" height="1" fill="#b8621c"></rect><rect x="8" y="12" width="1" height="1" fill="#ff9b3d"></rect><rect x="9" y="12" width="6" height="1" fill="#b8621c"></rect><rect x="1" y="13" width="14" height="1" fill="#ff9b3d"></rect></svg></span>
+              <div class="tool-text">
+                <h3 lang="en"><a href="https://github.com/AutumnSonsweet/Pad2Tab">Pad2Tab</a></h3>
+                <p>
+                  Windows 触控板映射工具，把触控板上选定的区域对应到屏幕上，配合
+                  <a href="/webosu-3/">WebOsu&nbsp;3</a> 食用更佳。
+                </p>
+                <p lang="en">
+                  Maps an area of a Windows touchpad to the screen. Best enjoyed with <a href="/webosu-3/">WebOsu&nbsp;3</a>.
+                </p>
+              </div>
+              <a class="btn px" href="https://github.com/AutumnSonsweet/Pad2Tab" lang="en" aria-label="Pad2Tab on GitHub">GITHUB</a>
+            </div>
+          </div>
+        </section>
+
+        <footer lang="en">
+          <span>GAME OVER? <a href="#top">CONTINUE</a></span>
+          <a href="https://github.com/AutumnSonsweet">GITHUB</a>
+        </footer>
+      </main>
+    </div>
+    <div class="scan" aria-hidden="true"></div>
   </body>
 </html>
