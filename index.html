@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>人类文明的下一步</title>
-    <meta name="description" content="马后炮 AI、AI 味精、套娃词典、FileArt，以及 WebOsu 3 和 Pad2Tab。Retrocast, AI Flavoring, Unabridged, FileArt, WebOsu 3 and Pad2Tab." />
+    <meta name="description" content="马后炮 AI、AI 味精、套娃词典，以及 WebOsu 3、Pad2Tab 和 FileArt。Retrocast, AI Flavoring, Unabridged, WebOsu 3, Pad2Tab and FileArt." />
     <link rel="canonical" href="https://autumnsonsweet.github.io/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="color-scheme" content="dark" />
@@ -102,6 +102,13 @@
           4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px
         );
       }
+      /* the title screen fills the window, header bar included */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100svh;
+      }
       .bar {
         display: flex;
         flex-wrap: wrap;
@@ -121,23 +128,33 @@
         display: flex;
         flex-direction: column;
         gap: 64px;
-        padding-bottom: 56px;
+        padding: 48px 0 56px;
+      }
+      #stages {
+        scroll-margin-top: 40px;
       }
       .title {
+        flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 18px;
-        padding-top: 56px;
+        /* centred in the window rather than under the bar */
+        padding: 32px 0 96px;
         text-align: center;
       }
       .title h1 {
         font-family: var(--zh-pixel);
         font-weight: 400;
-        font-size: clamp(48px, 9vw, 120px);
-        line-height: 1.05;
+        /* one line from about 600 px up, sized by whichever of width and height is shorter */
+        font-size: clamp(40px, min(11vw, 15vh), 128px);
+        line-height: 1.1;
         color: var(--cyan);
         text-shadow: 0.05em 0.05em 0 var(--orange), 0.1em 0.1em 0 var(--line);
+      }
+      .title h1 span {
+        display: inline-block;
       }
       .title p {
         margin-top: 8px;
@@ -146,10 +163,16 @@
         letter-spacing: 0.08em;
       }
       .start {
-        margin-top: 14px;
+        margin-top: clamp(14px, 5vh, 56px);
         padding: 10px 16px;
         font-family: var(--pixel);
-        font-size: 20px;
+        font-size: clamp(20px, 2vw, 26px);
+      }
+      /* phones: two lines, 人类文明的 / 下一步 */
+      @media (max-width: 600px) {
+        .title h1 {
+          font-size: min(16vw, 15vh);
+        }
       }
       @keyframes blink {
         50% {
@@ -349,6 +372,9 @@
       .tool .ico {
         flex: 0 0 80px;
       }
+      .tool-text p a {
+        white-space: nowrap;
+      }
       .tool-text {
         flex: 1 1 420px;
         display: flex;
@@ -367,7 +393,7 @@
         margin-top: 0;
         min-height: 48px;
         padding: 0 20px;
-        background: var(--orange);
+        background: var(--c);
         font-size: 17px;
       }
       .tool .btn:hover {
@@ -383,6 +409,10 @@
         font-family: var(--pixel);
         font-size: 14px;
         color: var(--muted);
+      }
+      footer .links {
+        display: flex;
+        gap: 24px;
       }
       .scan {
         position: fixed;
@@ -410,18 +440,19 @@
   </head>
   <body id="top">
     <div class="wrap">
-      <header class="bar">
-        <span lang="en"><span class="up">1UP</span>AUTUMNSONSWEET</span>
-        <nav aria-label="链接"><a href="https://github.com/AutumnSonsweet" lang="en">GITHUB</a></nav>
+      <header class="hero">
+        <div class="bar">
+          <span lang="en"><span class="up">1UP</span>AUTUMNSONSWEET</span>
+          <nav aria-label="链接"><a href="https://github.com/AutumnSonsweet" lang="en">GITHUB</a></nav>
+        </div>
+        <div class="title">
+          <h1><span>人类文明的</span><span>下一步</span></h1>
+          <p lang="en">HUMANITY’S NEXT STEP</p>
+          <a class="start blink" href="#stages" lang="en">PRESS START</a>
+        </div>
       </header>
 
       <main>
-        <section class="title">
-          <h1>人类文明的下一步</h1>
-          <p lang="en">HUMANITY’S NEXT STEP</p>
-          <a class="start blink" href="#stages" lang="en">PRESS START</a>
-        </section>
-
         <section id="stages" aria-labelledby="stages-h">
           <h2 id="stages-h"><span lang="en">STAGE SELECT</span><span class="zh">无用良品</span></h2>
           <ul class="stages">
@@ -455,15 +486,6 @@
               <p>一本越查越厚的词典。</p>
               <p lang="en">A dictionary that gets thicker the more you look up.</p>
             </li>
-            <li class="stage px" style="--c: #a6ff4d; --c2: #c6ff8f">
-              <div class="stage-top">
-                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="7" height="1" fill="#a6ff4d"></rect><rect x="3" y="2" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="2" width="1" height="1" fill="#5fae1f"></rect><rect x="3" y="3" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="3" width="2" height="1" fill="#5fae1f"></rect><rect x="3" y="4" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="4" width="3" height="1" fill="#5fae1f"></rect><rect x="3" y="5" width="11" height="1" fill="#a6ff4d"></rect><rect x="3" y="6" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="6" width="2" height="1" fill="#0b0b1f"></rect><rect x="12" y="6" width="2" height="1" fill="#a6ff4d"></rect><rect x="3" y="7" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="12" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="13" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="3" y="8" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="8" width="2" height="1" fill="#a6ff4d"></rect><rect x="13" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="3" y="9" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="9" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="9" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="10" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="10" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="11" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="11" width="4" height="1" fill="#0b0b1f"></rect><rect x="11" y="11" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="6" y="12" width="5" height="1" fill="#0b0b1f"></rect><rect x="11" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="13" width="3" height="1" fill="#0b0b1f"></rect><rect x="10" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="3" y="14" width="12" height="1" fill="#5fae1f"></rect></svg></span>
-                <span class="num" lang="en">STAGE 4</span>
-              </div>
-              <h3 class="latin" lang="en"><a href="/FileArt/">FileArt</a></h3>
-              <p>一种以音乐、绘画和文章为载体的无损文件编码。</p>
-              <p lang="en">A lossless file encoding carried by music, pictures and articles.</p>
-            </li>
           </ul>
         </section>
 
@@ -477,7 +499,7 @@
                   srcset="images/webosu-3-1100.webp 1100w, images/webosu-3.webp 2200w"
                   sizes="(max-width: 1160px) calc(100vw - 112px), 1048px"
                   width="2200"
-                  height="1066"
+                  height="1238"
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -519,12 +541,54 @@
           </div>
         </section>
 
+        <section aria-labelledby="save-h">
+          <h2 id="save-h"><span lang="en">SAVE DATA</span><span class="zh">编码</span></h2>
+          <div class="frame px" style="--c: var(--lime)">
+            <div class="panel tool px">
+              <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="7" height="1" fill="#a6ff4d"></rect><rect x="3" y="2" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="2" width="1" height="1" fill="#5fae1f"></rect><rect x="3" y="3" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="3" width="2" height="1" fill="#5fae1f"></rect><rect x="3" y="4" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="4" width="3" height="1" fill="#5fae1f"></rect><rect x="3" y="5" width="11" height="1" fill="#a6ff4d"></rect><rect x="3" y="6" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="6" width="2" height="1" fill="#0b0b1f"></rect><rect x="12" y="6" width="2" height="1" fill="#a6ff4d"></rect><rect x="3" y="7" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="12" y="7" width="1" height="1" fill="#0b0b1f"></rect><rect x="13" y="7" width="1" height="1" fill="#a6ff4d"></rect><rect x="3" y="8" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="8" width="2" height="1" fill="#a6ff4d"></rect><rect x="13" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="3" y="9" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="9" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="9" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="10" width="7" height="1" fill="#a6ff4d"></rect><rect x="10" y="10" width="1" height="1" fill="#0b0b1f"></rect><rect x="11" y="10" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="11" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="11" width="4" height="1" fill="#0b0b1f"></rect><rect x="11" y="11" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="6" y="12" width="5" height="1" fill="#0b0b1f"></rect><rect x="11" y="12" width="3" height="1" fill="#a6ff4d"></rect><rect x="3" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="7" y="13" width="3" height="1" fill="#0b0b1f"></rect><rect x="10" y="13" width="4" height="1" fill="#a6ff4d"></rect><rect x="3" y="14" width="12" height="1" fill="#5fae1f"></rect></svg></span>
+              <div class="tool-text">
+                <h3 lang="en"><a href="/FileArt/">FileArt</a></h3>
+                <p>一种以音乐、绘画和文章为载体的无损文件编码。</p>
+                <p lang="en">A lossless file encoding carried by music, pictures and articles.</p>
+              </div>
+              <a class="btn px" href="/FileArt/" lang="en" aria-label="Open FileArt">OPEN</a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="player-h">
+          <h2 id="player-h"><span lang="en">PLAYER 1</span><span class="zh">关于我</span></h2>
+          <div class="frame px" style="--c: #b48cff">
+            <div class="panel tool px">
+              <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="3" width="2" height="1" fill="#b48cff"></rect><rect x="5" y="4" width="6" height="1" fill="#b48cff"></rect><rect x="3" y="5" width="10" height="1" fill="#b48cff"></rect><rect x="1" y="6" width="7" height="1" fill="#b48cff"></rect><rect x="8" y="6" width="7" height="1" fill="#ffe14d"></rect><rect x="3" y="7" width="10" height="1" fill="#b48cff"></rect><rect x="14" y="7" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="8" width="1" height="1" fill="#7a52c7"></rect><rect x="5" y="8" width="6" height="1" fill="#b48cff"></rect><rect x="11" y="8" width="1" height="1" fill="#7a52c7"></rect><rect x="14" y="8" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="9" width="8" height="1" fill="#7a52c7"></rect><rect x="14" y="9" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="10" width="8" height="1" fill="#7a52c7"></rect><rect x="13" y="10" width="3" height="1" fill="#ffe14d"></rect><rect x="4" y="11" width="8" height="1" fill="#7a52c7"></rect><rect x="13" y="11" width="3" height="1" fill="#ffe14d"></rect><rect x="5" y="12" width="6" height="1" fill="#7a52c7"></rect></svg></span>
+              <div class="tool-text">
+                <h3 lang="en"><a href="https://qiuzidian.github.io/">Academic</a></h3>
+                <p>白天做科研，研究三维内容生成，这里放的是业余做的东西。论文和经历见<a href="https://qiuzidian.github.io/zh/">学术主页</a>。</p>
+                <p lang="en">
+                  By day I do research on 3D content generation; this page holds what I make in my spare time. Papers and background
+                  are on my <a href="https://qiuzidian.github.io/">academic home page</a>.
+                </p>
+              </div>
+              <a class="btn px" href="https://qiuzidian.github.io/" lang="en" aria-label="Academic home page">VISIT</a>
+            </div>
+          </div>
+        </section>
+
         <footer lang="en">
           <span>GAME OVER? <a href="#top">CONTINUE</a></span>
-          <a href="https://github.com/AutumnSonsweet">GITHUB</a>
+          <span class="links"><a href="https://qiuzidian.github.io/">ACADEMIC</a><a href="https://github.com/AutumnSonsweet">GITHUB</a></span>
         </footer>
       </main>
     </div>
     <div class="scan" aria-hidden="true"></div>
+    <script>
+      // Enter on the title screen presses start; a focused link or button keeps its own Enter.
+      addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (document.activeElement !== document.body || scrollY > innerHeight / 2) return;
+        e.preventDefault();
+        document.querySelector(".start").click();
+      });
+    </script>
   </body>
 </html>
