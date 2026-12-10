@@ -991,16 +991,19 @@
         font-size: clamp(32px, 6vw, 64px);
         line-height: 1;
       }
+      /* in fast and braking, a hold, then off accelerating; smooth at the screen's own rate */
       .banner.show {
-        animation: fly 1.6s steps(8, jump-none) forwards;
+        animation: fly 1.8s forwards;
       }
       @keyframes fly {
         0% {
           transform: translateX(110%);
+          animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
         }
-        18%,
-        82% {
+        22.2%,
+        77.8% {
           transform: none;
+          animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
         }
         100% {
           transform: translateX(-110%);
