@@ -200,7 +200,7 @@
         justify-content: center;
         gap: clamp(6px, 1.6vh, 16px);
         /* lower than the middle of the space left, as the city weighs down the bottom */
-        padding: calc(clamp(8px, 2vh, 24px) + clamp(0px, (100vh - 700px) * 0.25, 100px)) 0 clamp(8px, 2vh, 24px);
+        padding: calc(clamp(8px, 2vh, 24px) + clamp(0px, (100vh - 700px) * 0.12, 60px)) 0 clamp(8px, 2vh, 24px);
         text-align: center;
         transform: translateY(calc(var(--p, 0) * 50vh)) scale(calc(1 - var(--p, 0) * 0.12));
         opacity: calc(1 - var(--p, 0) * 1.5);
@@ -227,7 +227,7 @@
         margin-top: clamp(6px, 3vh, 40px);
         padding: 10px 16px;
         font-family: var(--pixel);
-        font-size: clamp(20px, 2vw, 26px);
+        font-size: clamp(20px, 2.2vw, 32px);
       }
       /* pressed: a quick flicker before the game starts */
       .start.go {
@@ -243,7 +243,7 @@
       }
       .player {
         position: relative;
-        flex: 0 1 230px;
+        flex: 0 1 clamp(230px, 21vw, 300px);
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -256,12 +256,12 @@
         transition: transform 0.15s, background 0.15s;
       }
       .player .ico {
-        width: clamp(52px, 9vh, 80px);
-        height: clamp(52px, 9vh, 80px);
+        width: clamp(52px, 9vh, 96px);
+        height: clamp(52px, 9vh, 96px);
       }
       .player .ico svg {
-        width: clamp(40px, 7vh, 64px);
-        height: clamp(40px, 7vh, 64px);
+        width: clamp(40px, 7vh, 76px);
+        height: clamp(40px, 7vh, 76px);
       }
       .player .tag {
         position: absolute;
@@ -275,13 +275,13 @@
         margin-top: 8px;
         max-width: 100%;
         font-family: var(--pixel);
-        font-size: clamp(11px, 1.4vw, 15px);
+        font-size: clamp(11px, 1.3vw, 17px);
         letter-spacing: 0.04em;
         overflow-wrap: anywhere;
       }
       .player .role {
         font-family: var(--zh-pixel);
-        font-size: clamp(20px, 2.4vw, 26px);
+        font-size: clamp(20px, 2.4vw, 32px);
         line-height: 1.2;
         color: var(--c);
       }
@@ -304,13 +304,17 @@
       }
       /* arcade attract mode: coins and credits along the bottom */
       .coin {
+        position: relative;
+        z-index: 1;
         display: flex;
         justify-content: space-between;
         gap: 12px;
+        margin-bottom: calc(-1 * clamp(24px, 6vh, 64px));
         padding-bottom: clamp(8px, 1.6vh, 16px);
         font-family: var(--pixel);
         font-size: 14px;
         color: var(--muted);
+        text-shadow: 2px 0 #0b0b1f, -2px 0 #0b0b1f, 0 2px #0b0b1f, 0 -2px #0b0b1f;
       }
       .coin .credit b {
         margin-left: 8px;
@@ -484,10 +488,25 @@
         flex: none;
       }
       .skyline {
-        height: clamp(36px, 8vh, 80px);
+        position: relative;
+        height: clamp(48px, 13vh, 150px);
+      }
+      .skyline::before,
+      .skyline::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      .skyline::before {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='40' viewBox='0 0 192 40' shape-rendering='crispEdges'%3E%3Crect x='0' y='9' width='8' height='31' fill='%232b2b68'/%3E%3Crect x='4' y='6' width='1' height='3' fill='%232b2b68'/%3E%3Crect x='4' y='5' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='4' y='30' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='4' y='33' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='8' y='11' width='7' height='29' fill='%2327275f'/%3E%3Crect x='10' y='29' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='15' y='20' width='5' height='20' fill='%2327275f'/%3E%3Crect x='17' y='26' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='17' y='35' width='1' height='1' fill='%235490a0'/%3E%3Crect x='20' y='2' width='6' height='38' fill='%23242459'/%3E%3Crect x='23' y='-1' width='1' height='3' fill='%23242459'/%3E%3Crect x='23' y='-2' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='24' y='5' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='22' y='8' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='22' y='11' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='22' y='14' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='24' y='26' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='24' y='29' width='1' height='1' fill='%235490a0'/%3E%3Crect x='26' y='7' width='11' height='33' fill='%23242459'/%3E%3Crect x='31' y='4' width='1' height='3' fill='%23242459'/%3E%3Crect x='31' y='3' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='30' y='10' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='34' y='13' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='32' y='16' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='32' y='31' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='37' y='22' width='5' height='18' fill='%2327275f'/%3E%3Crect x='39' y='34' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='42' y='3' width='6' height='37' fill='%2327275f'/%3E%3Crect x='45' y='0' width='1' height='3' fill='%2327275f'/%3E%3Crect x='45' y='-1' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='44' y='6' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='44' y='9' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='44' y='15' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='46' y='24' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='46' y='30' width='1' height='1' fill='%235490a0'/%3E%3Crect x='48' y='24' width='5' height='16' fill='%232b2b68'/%3E%3Crect x='53' y='22' width='10' height='18' fill='%232b2b68'/%3E%3Crect x='55' y='34' width='1' height='1' fill='%235490a0'/%3E%3Crect x='57' y='34' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='63' y='9' width='11' height='31' fill='%2327275f'/%3E%3Crect x='68' y='6' width='1' height='3' fill='%2327275f'/%3E%3Crect x='68' y='5' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='71' y='12' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='69' y='18' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='65' y='36' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='74' y='11' width='8' height='29' fill='%232b2b68'/%3E%3Crect x='82' y='23' width='10' height='17' fill='%232b2b68'/%3E%3Crect x='84' y='26' width='1' height='1' fill='%235490a0'/%3E%3Crect x='84' y='32' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='88' y='32' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='92' y='21' width='11' height='19' fill='%232b2b68'/%3E%3Crect x='96' y='30' width='1' height='1' fill='%235490a0'/%3E%3Crect x='103' y='23' width='10' height='17' fill='%2327275f'/%3E%3Crect x='109' y='26' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='107' y='32' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='113' y='25' width='8' height='15' fill='%2327275f'/%3E%3Crect x='121' y='19' width='11' height='21' fill='%232b2b68'/%3E%3Crect x='123' y='37' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='132' y='23' width='9' height='17' fill='%232b2b68'/%3E%3Crect x='134' y='26' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='136' y='26' width='1' height='1' fill='%235490a0'/%3E%3Crect x='141' y='16' width='9' height='24' fill='%2327275f'/%3E%3Crect x='147' y='22' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='145' y='25' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='147' y='28' width='1' height='1' fill='%235490a0'/%3E%3Crect x='143' y='37' width='1' height='1' fill='%235490a0'/%3E%3Crect x='150' y='9' width='6' height='31' fill='%2327275f'/%3E%3Crect x='153' y='6' width='1' height='3' fill='%2327275f'/%3E%3Crect x='153' y='5' width='1' height='1' fill='%23ff5a6e'/%3E%3Crect x='152' y='36' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='156' y='18' width='5' height='22' fill='%232b2b68'/%3E%3Crect x='158' y='21' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='161' y='20' width='5' height='20' fill='%23242459'/%3E%3Crect x='163' y='32' width='1' height='1' fill='%235490a0'/%3E%3Crect x='166' y='10' width='7' height='30' fill='%23242459'/%3E%3Crect x='170' y='16' width='1' height='1' fill='%235490a0'/%3E%3Crect x='168' y='25' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='168' y='31' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='170' y='34' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='173' y='15' width='9' height='25' fill='%232b2b68'/%3E%3Crect x='175' y='21' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='179' y='27' width='1' height='1' fill='%23a08a3a'/%3E%3Crect x='182' y='18' width='7' height='22' fill='%2327275f'/%3E%3Crect x='186' y='36' width='1' height='1' fill='%23b09a44'/%3E%3Crect x='189' y='11' width='3' height='29' fill='%2327275f'/%3E%3C/svg%3E") repeat-x 30% 100% / auto 100%;
+        transform: translateY(calc(var(--p, 0) * 18%));
+      }
+      .skyline::after {
+        top: 42%;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20' shape-rendering='crispEdges'%3E%3Crect x='0' y='13' width='6' height='7' fill='%23121238'/%3E%3Crect x='3' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='3' y='17' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='7' y='9' width='7' height='11' fill='%230e0e2a'/%3E%3Crect x='8' y='11' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='10' y='11' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='12' y='13' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='8' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='12' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='14' y='6' width='4' height='14' fill='%230a0a22'/%3E%3Crect x='15' y='14' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='15' y='16' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='18' y='8' width='8' height='12' fill='%23121238'/%3E%3Crect x='19' y='12' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='19' y='16' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='23' y='16' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='19' y='18' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='26' y='10' width='6' height='10' fill='%230a0a22'/%3E%3Crect x='29' y='14' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='27' y='18' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='32' y='11' width='7' height='9' fill='%230a0a22'/%3E%3Crect x='37' y='13' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='33' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='35' y='15' width='1' height='1' fill='%238ff6ff'/%3E%3Crect x='37' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='37' y='17' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='39' y='9' width='5' height='11' fill='%230a0a22'/%3E%3Crect x='42' y='15' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='40' y='17' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='44' y='11' width='6' height='9' fill='%230e0e2a'/%3E%3Crect x='45' y='13' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='47' y='15' width='1' height='1' fill='%238ff6ff'/%3E%3Crect x='50' y='3' width='7' height='17' fill='%230a0a22'/%3E%3Crect x='55' y='5' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='51' y='7' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='53' y='7' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='51' y='9' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='53' y='9' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='51' y='11' width='1' height='1' fill='%238ff6ff'/%3E%3Crect x='55' y='11' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='55' y='13' width='1' height='1' fill='%238ff6ff'/%3E%3Crect x='51' y='17' width='1' height='1' fill='%23ffe14d'/%3E%3Crect x='57' y='7' width='5' height='13' fill='%230e0e2a'/%3E%3Crect x='59' y='5' width='1' height='2' fill='%230e0e2a'/%3E%3Crect x='60' y='15' width='1' height='1' fill='%238ff6ff'/%3E%3Crect x='62' y='7' width='2' height='13' fill='%230a0a22'/%3E%3C/svg%3E") repeat-x 0 100% / auto 100%;
       }
       .ground {
+        position: relative;
         height: 28px;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='8' height='1' fill='%234a4aa8'/%3E%3Crect x='0' y='1' width='7' height='1' fill='%232b2b66'/%3E%3Crect x='7' y='1' width='1' height='1' fill='%2316163f'/%3E%3Crect x='0' y='2' width='7' height='1' fill='%232b2b66'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%2316163f'/%3E%3Crect x='0' y='3' width='8' height='1' fill='%2316163f'/%3E%3Crect x='0' y='4' width='3' height='1' fill='%232b2b66'/%3E%3Crect x='3' y='4' width='1' height='1' fill='%2316163f'/%3E%3Crect x='4' y='4' width='4' height='1' fill='%232b2b66'/%3E%3Crect x='0' y='5' width='3' height='1' fill='%232b2b66'/%3E%3Crect x='3' y='5' width='1' height='1' fill='%2316163f'/%3E%3Crect x='4' y='5' width='4' height='1' fill='%232b2b66'/%3E%3Crect x='0' y='6' width='8' height='1' fill='%2316163f'/%3E%3C/svg%3E") repeat-x 0 0 / 32px 28px;
       }
@@ -505,7 +524,7 @@
       }
       @media (max-height: 600px) {
         .skyline {
-          height: 30px;
+          height: 64px;
         }
       }
       /* phones on their side: a slimmer bar and city, no subtitle or moon */
@@ -519,7 +538,7 @@
           display: none;
         }
         .skyline {
-          height: 20px;
+          height: 36px;
         }
         .ground {
           height: 14px;
@@ -1272,7 +1291,7 @@
       // stage select opens in place of the players.
       const credit = document.querySelector(".credit");
       let credits = 0, picked = null;
-      start.addEventListener("click", (e) => {
+      function coinIn(e) {
         e.preventDefault();
         if (busy || menuOpen()) return;
         credits = Math.min(credits + 1, 99);
@@ -1292,7 +1311,10 @@
         busy = true;
         start.classList.add("go");
         setTimeout(open, 520);
-      });
+      }
+      // 1P is this page: choosing it is the same as PRESS START (2P is a link away)
+      start.addEventListener("click", coinIn);
+      document.querySelector(".player").addEventListener("click", coinIn);
       function closeMenu(focusStart) {
         title.classList.remove("menu-open");
         if (focusStart) start.focus({ preventScroll: true });
