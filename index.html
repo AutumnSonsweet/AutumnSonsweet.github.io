@@ -151,8 +151,9 @@
         /* under the ticker */
         top: clamp(116px, 18vh, 190px);
         right: max(4%, calc(50% - 600px));
-        width: clamp(40px, 9vh, 88px);
-        height: clamp(40px, 9vh, 88px);
+        /* narrower in narrow windows, clear of the end of the title */
+        width: clamp(40px, min(9vh, 6vw), 88px);
+        height: clamp(40px, min(9vh, 6vw), 88px);
       }
       .moon svg {
         display: block;
@@ -197,13 +198,30 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
         gap: clamp(6px, 1.6vh, 16px);
-        /* a little lower than the middle of the space left: the far roofs leave sky above them */
-        padding: calc(clamp(8px, 2vh, 24px) + clamp(0px, 4vh - 8px, 40px)) 0 clamp(8px, 2vh, 24px);
+        padding: clamp(8px, 2vh, 24px) 0;
         text-align: center;
         transform: translateY(calc(var(--p, 0) * 50vh)) scale(calc(1 - var(--p, 0) * 0.12));
         opacity: calc(1 - var(--p, 0) * 1.5);
+      }
+      /* the room left over: half above the title (up to 6% of the window), the rest
+         spread through the player select below it, which is as tall with the menu as
+         without, so the title stays put */
+      .title::before {
+        content: "";
+        flex: 1 1 0;
+        max-height: 6vh;
+        margin-bottom: calc(-1 * clamp(6px, 1.6vh, 16px));
+      }
+      .select {
+        position: relative;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: clamp(6px, 1.5vh, 28px);
+        width: 100%;
       }
       .title h1 {
         font-family: var(--zh-pixel);
@@ -224,7 +242,6 @@
         letter-spacing: 0.08em;
       }
       .start {
-        margin-top: clamp(6px, 3vh, 40px);
         padding: 10px 16px;
         font-family: var(--pixel);
         font-size: clamp(20px, 2.2vw, 32px);
@@ -239,7 +256,6 @@
         justify-content: center;
         gap: clamp(12px, 3vw, 32px);
         width: 100%;
-        margin-top: clamp(10px, 2.5vh, 36px);
       }
       .player {
         position: relative;
@@ -327,15 +343,17 @@
       }
       /* stage select, shown in place of the players after PRESS START */
       .menu {
+        position: absolute;
+        inset: 0;
         display: none;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: clamp(6px, 1.6vh, 14px);
-        margin-top: clamp(10px, 2.5vh, 36px);
       }
       .title.menu-open .players,
       .title.menu-open .start {
-        display: none;
+        visibility: hidden;
       }
       .title.menu-open .menu {
         display: flex;
@@ -471,12 +489,6 @@
           transform: translateX(-50%);
         }
       }
-      .players {
-        margin-top: clamp(8px, 1.5vh, 28px);
-      }
-      .start {
-        margin-top: clamp(4px, 1.5vh, 28px);
-      }
       @media (max-height: 600px) {
         .ticker {
           display: none;
@@ -486,20 +498,6 @@
         }
         .moon {
           top: 72px;
-        }
-        .title {
-          justify-content: flex-start;
-          padding-top: clamp(8px, 2vh, 24px);
-        }
-        .title::before,
-        .title::after {
-          content: "";
-          flex: 3 1 0;
-          margin-bottom: calc(-1 * clamp(6px, 1.6vh, 16px));
-        }
-        .title::after {
-          flex-grow: 1;
-          margin: calc(-1 * clamp(6px, 1.6vh, 16px)) 0 0;
         }
       }
       /* the city skyline and the ground, between the title screen and the page */
@@ -554,7 +552,8 @@
         }
         .title > p,
         .moon,
-        .coin {
+        .coin,
+        .menu-h {
           display: none;
         }
         .skyline {
@@ -1077,30 +1076,32 @@
         <div class="title">
           <h1><span>人类文明的</span><span>下一步</span></h1>
           <p lang="en">HUMANITY’S NEXT STEP</p>
-          <nav class="players" aria-label="选择玩家">
-            <a class="player px" href="#games" style="--c: var(--cyan)">
-              <span class="tag" lang="en">1P</span>
-              <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="1" fill="#4ff0ff"></rect><rect x="2" y="5" width="12" height="1" fill="#4ff0ff"></rect><rect x="1" y="6" width="3" height="1" fill="#4ff0ff"></rect><rect x="4" y="6" width="1" height="1" fill="#0b0b1f"></rect><rect x="5" y="6" width="7" height="1" fill="#4ff0ff"></rect><rect x="12" y="6" width="1" height="1" fill="#ff6b6b"></rect><rect x="13" y="6" width="2" height="1" fill="#4ff0ff"></rect><rect x="1" y="7" width="2" height="1" fill="#4ff0ff"></rect><rect x="3" y="7" width="3" height="1" fill="#0b0b1f"></rect><rect x="6" y="7" width="5" height="1" fill="#4ff0ff"></rect><rect x="11" y="7" width="1" height="1" fill="#ff6b6b"></rect><rect x="12" y="7" width="1" height="1" fill="#4ff0ff"></rect><rect x="13" y="7" width="1" height="1" fill="#ff6b6b"></rect><rect x="14" y="7" width="1" height="1" fill="#4ff0ff"></rect><rect x="1" y="8" width="3" height="1" fill="#4ff0ff"></rect><rect x="4" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="5" y="8" width="7" height="1" fill="#4ff0ff"></rect><rect x="12" y="8" width="1" height="1" fill="#ff6b6b"></rect><rect x="13" y="8" width="2" height="1" fill="#4ff0ff"></rect><rect x="1" y="9" width="14" height="1" fill="#4ff0ff"></rect><rect x="2" y="10" width="4" height="1" fill="#1fa6b8"></rect><rect x="10" y="10" width="4" height="1" fill="#1fa6b8"></rect><rect x="2" y="11" width="3" height="1" fill="#1fa6b8"></rect><rect x="11" y="11" width="3" height="1" fill="#1fa6b8"></rect></svg></span>
-              <span class="name" lang="en">AUTUMNSONSWEET</span>
-              <span class="role">个人作品</span>
-            </a>
-            <a class="player px" href="https://qiuzidian.github.io/" style="--c: #b48cff">
-              <span class="tag" lang="en">2P</span>
-              <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="4" width="4" height="1" fill="#b48cff"></rect><rect x="2" y="5" width="5" height="1" fill="#b48cff"></rect><rect x="7" y="5" width="2" height="1" fill="#ffe14d"></rect><rect x="9" y="5" width="5" height="1" fill="#b48cff"></rect><rect x="0" y="6" width="9" height="1" fill="#b48cff"></rect><rect x="9" y="6" width="5" height="1" fill="#ffe14d"></rect><rect x="14" y="6" width="2" height="1" fill="#b48cff"></rect><rect x="2" y="7" width="11" height="1" fill="#b48cff"></rect><rect x="13" y="7" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="8" width="2" height="1" fill="#7a52c7"></rect><rect x="6" y="8" width="4" height="1" fill="#b48cff"></rect><rect x="10" y="8" width="2" height="1" fill="#7a52c7"></rect><rect x="13" y="8" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="9" width="8" height="1" fill="#7a52c7"></rect><rect x="13" y="9" width="1" height="1" fill="#ffe14d"></rect><rect x="5" y="10" width="6" height="1" fill="#7a52c7"></rect><rect x="12" y="10" width="2" height="1" fill="#ffe14d"></rect><rect x="12" y="11" width="2" height="1" fill="#ffe14d"></rect></svg></span>
-              <span class="name" lang="en">QIUZIDIAN</span>
-              <span class="role">学术主页</span>
-            </a>
-          </nav>
-          <a class="start blink" href="#games" lang="en">PRESS START</a>
-          <nav class="menu" id="menu" aria-label="选择世界">
-            <p class="menu-h" lang="en">SELECT WORLD</p>
-            <ol>
-              <li><a href="#games" style="--c: var(--cyan)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 1</span><span class="en" lang="en">GAMES</span><span class="zh">游戏</span></a></li>
-              <li><a href="#projects" style="--c: var(--orange)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 2</span><span class="en" lang="en">PROJECTS</span><span class="zh">项目</span></a></li>
-              <li><a href="#fun" style="--c: var(--pink)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 3</span><span class="en" lang="en">JUST FOR FUN</span><span class="zh">无用良品</span></a></li>
-              <li><button type="button" class="back" lang="en"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg>BACK</button></li>
-            </ol>
-          </nav>
+          <div class="select">
+            <nav class="players" aria-label="选择玩家">
+              <a class="player px" href="#games" style="--c: var(--cyan)">
+                <span class="tag" lang="en">1P</span>
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="4" width="10" height="1" fill="#4ff0ff"></rect><rect x="2" y="5" width="12" height="1" fill="#4ff0ff"></rect><rect x="1" y="6" width="3" height="1" fill="#4ff0ff"></rect><rect x="4" y="6" width="1" height="1" fill="#0b0b1f"></rect><rect x="5" y="6" width="7" height="1" fill="#4ff0ff"></rect><rect x="12" y="6" width="1" height="1" fill="#ff6b6b"></rect><rect x="13" y="6" width="2" height="1" fill="#4ff0ff"></rect><rect x="1" y="7" width="2" height="1" fill="#4ff0ff"></rect><rect x="3" y="7" width="3" height="1" fill="#0b0b1f"></rect><rect x="6" y="7" width="5" height="1" fill="#4ff0ff"></rect><rect x="11" y="7" width="1" height="1" fill="#ff6b6b"></rect><rect x="12" y="7" width="1" height="1" fill="#4ff0ff"></rect><rect x="13" y="7" width="1" height="1" fill="#ff6b6b"></rect><rect x="14" y="7" width="1" height="1" fill="#4ff0ff"></rect><rect x="1" y="8" width="3" height="1" fill="#4ff0ff"></rect><rect x="4" y="8" width="1" height="1" fill="#0b0b1f"></rect><rect x="5" y="8" width="7" height="1" fill="#4ff0ff"></rect><rect x="12" y="8" width="1" height="1" fill="#ff6b6b"></rect><rect x="13" y="8" width="2" height="1" fill="#4ff0ff"></rect><rect x="1" y="9" width="14" height="1" fill="#4ff0ff"></rect><rect x="2" y="10" width="4" height="1" fill="#1fa6b8"></rect><rect x="10" y="10" width="4" height="1" fill="#1fa6b8"></rect><rect x="2" y="11" width="3" height="1" fill="#1fa6b8"></rect><rect x="11" y="11" width="3" height="1" fill="#1fa6b8"></rect></svg></span>
+                <span class="name" lang="en">AUTUMNSONSWEET</span>
+                <span class="role">个人作品</span>
+              </a>
+              <a class="player px" href="https://qiuzidian.github.io/" style="--c: #b48cff">
+                <span class="tag" lang="en">2P</span>
+                <span class="ico px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="4" width="4" height="1" fill="#b48cff"></rect><rect x="2" y="5" width="5" height="1" fill="#b48cff"></rect><rect x="7" y="5" width="2" height="1" fill="#ffe14d"></rect><rect x="9" y="5" width="5" height="1" fill="#b48cff"></rect><rect x="0" y="6" width="9" height="1" fill="#b48cff"></rect><rect x="9" y="6" width="5" height="1" fill="#ffe14d"></rect><rect x="14" y="6" width="2" height="1" fill="#b48cff"></rect><rect x="2" y="7" width="11" height="1" fill="#b48cff"></rect><rect x="13" y="7" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="8" width="2" height="1" fill="#7a52c7"></rect><rect x="6" y="8" width="4" height="1" fill="#b48cff"></rect><rect x="10" y="8" width="2" height="1" fill="#7a52c7"></rect><rect x="13" y="8" width="1" height="1" fill="#ffe14d"></rect><rect x="4" y="9" width="8" height="1" fill="#7a52c7"></rect><rect x="13" y="9" width="1" height="1" fill="#ffe14d"></rect><rect x="5" y="10" width="6" height="1" fill="#7a52c7"></rect><rect x="12" y="10" width="2" height="1" fill="#ffe14d"></rect><rect x="12" y="11" width="2" height="1" fill="#ffe14d"></rect></svg></span>
+                <span class="name" lang="en">QIUZIDIAN</span>
+                <span class="role">学术主页</span>
+              </a>
+            </nav>
+            <a class="start blink" href="#games" lang="en">PRESS START</a>
+            <nav class="menu" id="menu" aria-label="选择世界">
+              <p class="menu-h" lang="en">SELECT WORLD</p>
+              <ol>
+                <li><a href="#games" style="--c: var(--cyan)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 1</span><span class="en" lang="en">GAMES</span><span class="zh">游戏</span></a></li>
+                <li><a href="#projects" style="--c: var(--orange)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 2</span><span class="en" lang="en">PROJECTS</span><span class="zh">项目</span></a></li>
+                <li><a href="#fun" style="--c: var(--pink)"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg><span class="w" lang="en">WORLD 3</span><span class="en" lang="en">JUST FOR FUN</span><span class="zh">无用良品</span></a></li>
+                <li><button type="button" class="back" lang="en"><svg class="cur" aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2z" fill="currentColor" /></svg>BACK</button></li>
+              </ol>
+            </nav>
+          </div>
         </div>
         <div class="coin" lang="en" aria-hidden="true">
           <span>1 COIN 1 PLAY</span>
