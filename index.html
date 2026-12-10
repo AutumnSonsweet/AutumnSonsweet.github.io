@@ -148,7 +148,8 @@
       }
       .moon {
         position: absolute;
-        top: clamp(64px, 13vh, 132px);
+        /* under the ticker */
+        top: clamp(116px, 18vh, 190px);
         right: max(4%, calc(50% - 600px));
         width: clamp(40px, 9vh, 88px);
         height: clamp(40px, 9vh, 88px);
@@ -170,8 +171,7 @@
         justify-content: space-between;
         align-items: center;
         gap: 12px;
-        padding: 18px 0;
-        border-bottom: 4px solid var(--line);
+        padding: 18px 0 14px;
         font-family: var(--pixel);
         font-size: 15px;
       }
@@ -199,8 +199,8 @@
         align-items: center;
         justify-content: center;
         gap: clamp(6px, 1.6vh, 16px);
-        /* lower than the middle of the space left, as the city weighs down the bottom */
-        padding: calc(clamp(8px, 2vh, 24px) + clamp(0px, (100vh - 700px) * 0.12, 60px)) 0 clamp(8px, 2vh, 24px);
+        /* a little lower than the middle of the space left: the far roofs leave sky above them */
+        padding: calc(clamp(8px, 2vh, 24px) + clamp(0px, 4vh - 8px, 40px)) 0 clamp(8px, 2vh, 24px);
         text-align: center;
         transform: translateY(calc(var(--p, 0) * 50vh)) scale(calc(1 - var(--p, 0) * 0.12));
         opacity: calc(1 - var(--p, 0) * 1.5);
@@ -426,8 +426,8 @@
       }
       /* every work going by on a ticker, each one a jump to its card */
       .ticker {
+        align-self: center;
         width: 100vw;
-        margin-top: clamp(6px, 2vh, 24px);
         overflow: hidden;
         border-block: 4px solid var(--line);
         background: rgba(19, 19, 58, 0.75);
@@ -480,6 +480,15 @@
       @media (max-height: 600px) {
         .ticker {
           display: none;
+        }
+        .bar {
+          border-bottom: 4px solid var(--line);
+        }
+        .moon {
+          top: 72px;
+        }
+        .title {
+          padding-top: clamp(8px, 2vh, 24px);
         }
       }
       /* the city skyline and the ground, between the title screen and the page */
@@ -548,7 +557,7 @@
       /* phones: a smaller moon, clear of the two-line title; the narrowest without */
       @media (max-width: 600px) {
         .moon {
-          top: 66px;
+          top: 124px;
           width: 36px;
           height: 36px;
         }
@@ -1036,11 +1045,8 @@
           <span class="hi" lang="en" aria-hidden="true">HI-SCORE<b>1000000</b></span>
           <nav aria-label="链接"><a href="https://github.com/AutumnSonsweet" lang="en">GITHUB</a></nav>
         </div>
-        <div class="title">
-          <h1><span>人类文明的</span><span>下一步</span></h1>
-          <p lang="en">HUMANITY’S NEXT STEP</p>
-          <nav class="ticker" aria-label="全部作品">
-            <ul>
+        <nav class="ticker" aria-label="全部作品">
+          <ul>
               <li><a href="#webosu-3"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-webosu"></use></svg><span lang="en">WEBOSU 3</span></a></li>
               <li><a href="#pad2tab"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-pad2tab"></use></svg><span lang="en">PAD2TAB</span></a></li>
               <li><a href="#fileart"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-fileart"></use></svg><span lang="en">FILEART</span></a></li>
@@ -1055,8 +1061,11 @@
               <li aria-hidden="true"><a href="#retrocast" tabindex="-1"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-retrocast"></use></svg><span class="zh">马后炮 AI</span></a></li>
               <li aria-hidden="true"><a href="#aiflavor" tabindex="-1"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-aiflavor"></use></svg><span class="zh">AI 味精</span></a></li>
               <li aria-hidden="true"><a href="#unabridged" tabindex="-1"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges"><use href="#px-unabridged"></use></svg><span class="zh">套娃词典</span></a></li>
-            </ul>
-          </nav>
+          </ul>
+        </nav>
+        <div class="title">
+          <h1><span>人类文明的</span><span>下一步</span></h1>
+          <p lang="en">HUMANITY’S NEXT STEP</p>
           <nav class="players" aria-label="选择玩家">
             <a class="player px" href="#games" style="--c: var(--cyan)">
               <span class="tag" lang="en">1P</span>
